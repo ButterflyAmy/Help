@@ -127,7 +127,7 @@ function openRoom(roomName) {
   stopParentsTimer();
 
   if (roomName === "parents") openParentsRoom();
-  else openPlaceholderRoom(roomName);
+  else openArchiveRoom(roomName);
 }
 
 function openParentsRoom() {
@@ -240,6 +240,7 @@ function toggleSong() {
   if (!musicAudio) {
     musicAudio = new Audio(songs[currentSong].src);
     musicAudio.volume = 0.75;
+    musicAudio.muted = archiveMuted;
   }
 
   if (musicAudio.paused) {
@@ -267,6 +268,7 @@ function loadSong() {
 
   musicAudio = new Audio(songs[currentSong].src);
   musicAudio.volume = 0.75;
+    musicAudio.muted = archiveMuted;
   musicAudio.play();
 
   const title = document.getElementById("songTitle");
@@ -513,6 +515,7 @@ function startBaseAudio() {
   humOsc.start();
 
   createRainNoise();
+  if (archiveMuted) audioCtx.suspend();
 }
 
 function createRainNoise() {
@@ -774,3 +777,31 @@ document.addEventListener("mousemove", e => {
 function random(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
+// The remaining archive rooms. Coordinates are percentages in the illustrated scene.
+const archiveRooms = {
+ study: {number:'02', title:'the classroom after midnight', subtitle:'nothing is due in this room.', freq:110, intro:'the classroom is empty. the unfinished work can wait.', ending:'the morning will come whether or not you finish this page.', objects:[
+ ['clock','clock',78,16,'the clock is not a verdict.','the clock stops.'],['desk','homework',38,67,'one unfinished page does not define your ability.','the notebook closes.'],['board','blackboard',48,28,'choose one small task for tomorrow, if you want.','the board is erased.'],['window','window',15,30,'outside, the city is asleep.','a little dawn appears.'],['lamp','desk lamp',65,60,'you can stop for tonight.','the light becomes warmer.']]},
+ worthless:{number:'03',title:'the blue room under the water',subtitle:'you do not need to earn the right to exist.',freq:55,intro:'everything moves slowly here. you can take your time.',ending:'the surface is still there. you are allowed to reach it.',objects:[
+ ['mirror','mirror',25,38,'a reflection is not a measurement of your worth.','the mirror clears.'],['paper','floating note',64,28,'a cruel thought is still only a thought.','the ink dissolves.'],['shell','shell',19,76,'small things can matter without being useful.','the shell catches the light.'],['lamp','lantern',76,69,'you deserve kindness without having to prove anything.','the lantern glows.'],['window','surface',48,12,'there is air above the water.','light reaches the floor.']]},
+ unreal:{number:'04',title:'the mall where nothing feels real',subtitle:'you can notice the world one detail at a time.',freq:82,intro:'the shops are closed. the lights hum softly.',ending:'you do not have to solve the feeling. you can notice what is around you.',objects:[
+ ['sign','exit sign',50,15,'notice a color near you, here or outside the screen.','the sign steadies.'],['shop','shop window',18,39,'notice the shape of an object near you.','the glass becomes clear.'],['fountain','fountain',50,70,'notice a sound, if that feels comfortable.','the water settles.'],['bench','bench',80,72,'feel the support of the chair or floor beneath you.','the bench is waiting.'],['clock','mall clock',82,22,'there is no need to force yourself to feel different.','the clock steadies.']]},
+ missing:{number:'05',title:'the train station of people who left',subtitle:'not every goodbye has an ending.',freq:73,intro:'the platform is quiet. no ticket is required.',ending:'you can carry a memory without having to stay on the platform.',objects:[
+ ['train','train',53,43,'some journeys end before we are ready.','the carriage lights fade.'],['paper','unsent letter',24,72,'there are words you may never get to say.','the letter folds.'],['clock','station clock',78,17,'missing someone does not follow a schedule.','the clock slows.'],['bench','empty bench',73,76,'you can remember someone and still make room for today.','the bench warms.'],['photo','photograph',15,28,'a memory can be precious and painful at once.','the photograph catches the light.']]},
+ tired:{number:'06',title:'the room where nothing is expected',subtitle:'there is no objective here.',freq:48,intro:'you do not have to click anything. staying or leaving is equally fine.',ending:'nothing was required of you. nothing is required now.',objects:[
+ ['bed','bed',27,72,'rest is not a reward for productivity.','the blanket settles.'],['clock','clock',76,20,'you can let time pass without measuring it.','the clock goes dark.'],['window','rainy window',22,28,'watch the rain, or look away.','the rain softens.'],['lamp','lamp',74,64,'you can make the light softer.','the lamp dims.'],['cup','cup of tea',49,78,'a small comfort is enough for this moment.','steam rises.']]}
+};
+function openArchiveRoom(key){
+ const r=archiveRooms[key]; let visited=new Set();
+ document.body.classList.add('archive-room'); changeRoomSound(r.freq);
+ roomPage.innerHTML=`<div class="archive-layout"><header class="archive-header"><button id="backBtn">← return to archive</button><span>room_${r.number} // ${key}</span><button id="quietBtn">make it quieter</button></header><div class="archive-scene ${key}" id="archiveScene"><div class="scene-floor"></div><div class="scene-atmosphere"></div>${r.objects.map(([shape,label,x,y],i)=>`<button class="scene-object shape-${shape}" style="--x:${x}%;--y:${y}%" data-index="${i}" aria-label="${label}"><span class="object-art"></span><span class="object-label">${label}</span></button>`).join('')}</div><div class="archive-copy"><p class="tiny">room_${r.number} // ${key}</p><h1>${r.title}</h1><p>${r.subtitle}</p><p id="roomMessage" aria-live="polite">${r.intro}</p><div class="archive-tools"><button id="musicPanelBtn">music</button><button id="picturesPanelBtn">pictures</button><button id="diaryPanelBtn">write</button><button id="gentleBtn">gentle message</button><button id="restBtn">soften the room</button></div><div id="toolPanel" class="tool-panel hidden"></div></div></div>`;
+ document.getElementById('backBtn').onclick=returnToArchive;
+ const scene=document.getElementById('archiveScene'), msg=document.getElementById('roomMessage');
+ scene.querySelectorAll('.scene-object').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.index);visited.add(i);b.classList.add('touched');msg.textContent=r.objects[i][4]+' '+r.objects[i][5];scene.style.setProperty('--calm',visited.size/5);if(visited.size===5){scene.classList.add('resolved');msg.textContent=r.ending;}softBell();});
+ const quiet=()=>{scene.classList.add('resolved');scene.style.setProperty('--calm',1);lowerAudio();msg.textContent=r.ending;};
+ document.getElementById('quietBtn').onclick=quiet;document.getElementById('restBtn').onclick=quiet;
+ document.getElementById('musicPanelBtn').onclick=openMusicPanel;document.getElementById('picturesPanelBtn').onclick=openPicturesPanel;document.getElementById('diaryPanelBtn').onclick=openDiaryPanel;document.getElementById('gentleBtn').onclick=()=>{msg.textContent=random(gentleMessages);softBell();};
+}
+// Global mute also covers the optional local music player.
+let archiveMuted=false;
+const muteButton=document.getElementById('muteAll');
+muteButton.onclick=()=>{archiveMuted=!archiveMuted;muteButton.textContent=archiveMuted?'sound: off':'sound: on';muteButton.setAttribute('aria-pressed',String(archiveMuted));if(audioCtx){if(archiveMuted)audioCtx.suspend();else audioCtx.resume();}if(musicAudio)musicAudio.muted=archiveMuted;};
