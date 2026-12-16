@@ -1,1 +1,347 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>who are you?</title><link rel="stylesheet" href="style.css"></head><body><div class="noise"></div><div class="scanlines"></div><div id="cursorGlow"></div><main id="screen"><section id="intro"><p class="tiny">SYSTEM RECOVERY // UNKNOWN USER DETECTED</p><h1>who are you?</h1><input id="nameInput" type="text" autocomplete="off" placeholder="type anything..."><button id="enterBtn">enter</button><p id="response"></p></section><section id="world" class="hidden"><div class="window"><p class="bar">emotional_escape_system.exe</p><h2 id="welcomeText"></h2><p id="message"></p></div><h2 class="question">what hurts today?</h2><div class="grid"><button class="card" data-room="parents">Did your parents fight again?</button><button class="card" data-room="study">Are you unmotivated to study?</button><button class="card" data-room="worthless">Do you feel worthless?</button><button class="card" data-room="unreal">Do you feel unreal?</button><button class="card" data-room="missing">Do you miss someone?</button><button class="card" data-room="tired">Are you just tired of everything?</button></div></section><section id="roomPage" class="hidden"></section></main><button id="muteAll" aria-pressed="false">sound: on</button><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>the emotional archive</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div class="noise"></div>
+
+    <header class="system-bar">
+        <span> emotional_archive.exe </span>
+
+        <div class="system-controls">
+            <button id="soundBtn">sound: off</button>
+            <button id="quietBtn">quiet mode</button>
+            <button id="helpBtn">get help</button>
+            <button id="exitBtn">quick exit ↗</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- INTRO -->
+
+        <section id="intro" class="intro">
+            <div class="intro-content">
+                <p class="tiny">SYSTEM ONLINE // CONNECTION AVAILABLE</p>
+
+                <div class="intro-symbol">✳</div>
+
+                <h1>who are you?</h1>
+
+                <p class="intro-description">
+                    somewhere between everything that happened
+                    and everything you haven't said.
+                </p>
+
+                <input id="nameInput"
+                       type="text"
+                       maxlength="40"
+                       autocomplete="off"
+                       placeholder="a name, a nickname, anything...">
+
+                <button id="enterBtn" class="primary">
+                    enter the archive
+                </button>
+
+                <button id="anonymousBtn" class="text-button">
+                    remain anonymous
+                </button>
+
+                <p class="privacy-note">
+                    no account. no explanation required.
+                </p>
+            </div>
+        </section>
+
+        <!-- ARCHIVE -->
+
+        <section id="archive" class="hidden archive">
+
+            <p class="tiny">DIRECTORY // EMOTIONAL ARCHIVE</p>
+
+            <h1 id="welcomeText">hello, stranger.</h1>
+
+            <p class="subtitle">
+                you don't need to have the right words.
+                just choose whatever feels closest.
+            </p>
+
+            <h2 class="section-title">what hurts today?</h2>
+
+            <div id="roomGrid" class="room-grid"></div>
+
+            <p class="privacy-note">
+                this is a space for reflection and comfort,
+                not a replacement for professional or emergency support.
+            </p>
+
+        </section>
+
+        <!-- PARENTS ROOM -->
+
+        <section id="parentsRoom" class="hidden">
+
+            <div class="room-heading">
+                <button id="backBtn">← archive</button>
+
+                <div>
+                    <p class="tiny">ROOM_01 // MUFFLED HALLWAY</p>
+                    <h2>the house is loud again.</h2>
+                </div>
+
+                <span class="room-status">
+                    <span class="status-dot"></span>
+                    room available
+                </span>
+            </div>
+
+            <div class="room-layout">
+
+                <!-- INTERACTIVE BEDROOM -->
+
+                <div id="scene" class="scene">
+
+                    <div class="ceiling"></div>
+                    <div class="wall"></div>
+                    <div class="floor"></div>
+                    <div class="rug"></div>
+
+                    <button class="object window"
+                            data-tool="weather"
+                            aria-label="window: nature sounds">
+
+                        <span class="moon"></span>
+                        <span class="stars"></span>
+                        <span class="rain"></span>
+                        <span class="window-cross"></span>
+                        <span class="object-label">the window</span>
+                    </button>
+
+                    <button class="object door"
+                            data-tool="safety"
+                            aria-label="door: safety check">
+                        <span class="door-knob"></span>
+                        <span class="object-label">the door</span>
+                    </button>
+
+                    <button class="object picture"
+                            data-tool="feelings"
+                            aria-label="picture: understand your feelings">
+                        <span class="picture-art">✦</span>
+                        <span class="object-label">the picture</span>
+                    </button>
+
+                    <button class="object bed"
+                            data-tool="grounding"
+                            aria-label="bed: grounding exercise">
+
+                        <span class="pillow"></span>
+                        <span class="blanket"></span>
+                        <span class="object-label">the bed</span>
+                    </button>
+
+                    <button class="object teddy"
+                            data-tool="comfort"
+                            aria-label="teddy bear: comfort">
+
+                        <span class="bear-head"></span>
+                        <span class="bear-body"></span>
+                        <span class="object-label">the teddy</span>
+                    </button>
+
+                    <div class="desk"></div>
+
+                    <button class="object lamp"
+                            data-tool="lighting"
+                            aria-label="lamp: adjust lighting">
+
+                        <span class="lamp-shade"></span>
+                        <span class="lamp-pole"></span>
+                        <span class="lamp-base"></span>
+                        <span class="object-label">the lamp</span>
+                    </button>
+
+                    <button class="object notebook"
+                            data-tool="journal"
+                            aria-label="notebook: private journal">
+
+                        <span>unsent<br>words</span>
+                        <span class="object-label">the notebook</span>
+                    </button>
+
+                    <button class="object telephone"
+                            data-tool="contact"
+                            aria-label="telephone: contact someone">
+
+                        <span>☎</span>
+                        <span class="object-label">the telephone</span>
+                    </button>
+
+                    <button class="object television"
+                            data-tool="distraction"
+                            aria-label="television: distraction activity">
+
+                        <span class="tv-screen">✧</span>
+                        <span class="object-label">the television</span>
+                    </button>
+
+                    <div class="light-glow"></div>
+                    <div class="vignette"></div>
+
+                    <div class="scene-caption">
+                        <span>02:43 AM</span>
+                        <span>somewhere quieter.</span>
+                    </div>
+
+                </div>
+
+                <!-- SUPPORT PANEL -->
+
+                <aside class="support-panel">
+
+                    <p class="tiny">INCOMING MESSAGE</p>
+
+                    <h2>you can put everything down for a moment.</h2>
+
+                    <p>
+                        you don't have to fix their argument.
+                        you don't have to explain yourself here.
+                    </p>
+
+                    <div class="separator"></div>
+
+                    <h3>what is happening right now?</h3>
+
+                    <div class="choice-list">
+                        <button data-tool="safety">
+                            they're fighting right now
+                        </button>
+
+                        <button data-tool="memories">
+                            it happened earlier, but i can't stop thinking
+                        </button>
+
+                        <button data-tool="feelings">
+                            i don't understand what i'm feeling
+                        </button>
+
+                        <button data-tool="grounding">
+                            i need to calm down
+                        </button>
+
+                        <button data-tool="contact">
+                            i need someone to talk to
+                        </button>
+
+                        <button data-tool="rest">
+                            i just want to sit somewhere quiet
+                        </button>
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <!-- TOOL SHELF -->
+
+            <div class="tool-shelf">
+
+                <p class="tiny">THINGS YOU CAN USE</p>
+
+                <div class="shelf-grid">
+
+                    <button data-tool="journal">
+                        <span>✎</span>
+                        write
+                    </button>
+
+                    <button data-tool="music">
+                        <span>♫</span>
+                        music
+                    </button>
+
+                    <button data-tool="grounding">
+                        <span>◎</span>
+                        grounding
+                    </button>
+
+                    <button data-tool="feelings">
+                        <span>♡</span>
+                        feelings
+                    </button>
+
+                    <button data-tool="distraction">
+                        <span>✧</span>
+                        distraction
+                    </button>
+
+                    <button data-tool="contact">
+                        <span>☎</span>
+                        connection
+                    </button>
+
+                    <button data-tool="comfort">
+                        <span>☾</span>
+                        comfort
+                    </button>
+
+                </div>
+
+            </div>
+
+            <p id="roomMessage" class="room-message">
+                nothing needs to be completed here.
+                you can leave whenever you want.
+            </p>
+
+        </section>
+
+        <!-- UNFINISHED ROOMS -->
+
+        <section id="unfinishedRoom" class="hidden unfinished-room">
+
+            <p class="tiny">ARCHIVE FILE // INCOMPLETE</p>
+
+            <h1 id="unfinishedTitle"></h1>
+
+            <p id="unfinishedMessage"></p>
+
+            <p class="privacy-note">
+                this room is still being built.
+                you can still use the available support tools.
+            </p>
+
+            <button data-tool="grounding">grounding</button>
+            <button data-tool="journal">write something</button>
+            <button data-tool="contact">reach out</button>
+            <button id="unfinishedBack">return to archive</button>
+
+        </section>
+
+    </main>
+
+    <!-- UNIVERSAL TOOL WINDOW -->
+
+    <dialog id="toolDialog">
+
+        <div class="dialog-header">
+            <span id="toolFileName" class="tiny">support.exe</span>
+            <button id="closeDialog" aria-label="Close">×</button>
+        </div>
+
+        <div id="toolContent"></div>
+
+    </dialog>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
